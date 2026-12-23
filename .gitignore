@@ -1,0 +1,21 @@
+# Rust / Soroban build output
+target/
+**/target/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets & local state — NEVER commit
+hidden/
+*.secret
+.env
+.env.*
+!.env.example
+config/targets.json
+state.json
+
+# Local scratch
+.DS_Store
+*.log
