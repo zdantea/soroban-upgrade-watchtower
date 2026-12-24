@@ -10,7 +10,9 @@ Built for **Stellar Hacks: Full Orbit**.
 > **An upgrade should never happen silently.** Upgradeable Soroban contracts
 > can swap their executable Wasm in place — same contract ID, new code. Users
 > and integrators usually find out late, if ever. Watchtower makes every
-> upgrade visible, timestamped by ledger, and permanently recorded on-chain.
+> upgrade visible and timestamped by ledger: the registry stores the latest
+> signed attestation for each target, and every attestation emits an
+> `attested` event, so the full history lives in the event/transaction record.
 
 ## How it works
 
@@ -44,6 +46,25 @@ rotatable by the admin (`set_watcher`), attestations cannot move backwards
 in ledger, and every claim is publicly checkable against RPC. A Wasm hash
 identifies the executable; it is not a source-code or audit guarantee.
 See `docs/architecture.md`.
+
+**Why not just an explorer?** An explorer shows history on one website.
+Watchtower puts a signed, ledger-timestamped attestation where other
+contracts, wallets, and indexers can read it programmatically
+(`get_attestation(target)`) and where anyone can index the `attested`
+events without depending on a single site. The watcher also handles
+non-Wasm executables explicitly: a Stellar Asset Contract is recognised as
+`stellarAsset`, not silently treated as unchanged.
+
+**Limits, stated plainly:** in this deployment the admin and watcher keys
+are different keys run by the same operator, so the role separation is not
+yet independent oversight. Registration is admin-only, not permissionless.
+An alert is currently a local log/state entry, not a delivered webhook or
+message. Registry entries use persistent storage with TTL extension on
+write (about 100,000 ledgers, roughly 5-6 days); a production deployment
+needs a maintenance job that extends TTL before entries can be archived.
+The proven live submit path is `scripts/deploy_testnet.py` (stellar-sdk);
+the standalone watcher's Stellar-CLI submit path is unit-tested and
+dry-run tested, but has not yet been exercised live on testnet.
 
 ## Live testnet proof (2026-12-23)
 
@@ -85,7 +106,8 @@ Every transaction hash and explorer link is in
   hash change, attests the new hash, and reads back `get_attestation` +
   `version() == 2`. Writes public results to `deployment.json` + `ui/data.json`.
   Secret keys live only in `hidden/keys.json` (gitignored, never printed).
-- `ui/index.html` — static English UI rendering registry, watched demo,
+- `ui/index.html` — static English testnet-proof snapshot UI (not a live
+  registry reader) rendering registry, watched demo,
   upgrade alert, and testnet transactions from `ui/data.json`.
 - `tests/` — watcher unit tests (strkey, key shape, XDR extraction, alert
   logic, attest command regression).

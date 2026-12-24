@@ -19,3 +19,5 @@ state.json
 # Local scratch
 .DS_Store
 *.log
+# internal submit package, not for public repo
+paket-submit.md
