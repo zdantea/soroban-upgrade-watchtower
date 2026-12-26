@@ -1,11 +1,34 @@
 # Soroban Upgrade Watchtower
 
+![Soroban Upgrade Watchtower](assets/logo-1200x630.png)
+
+**One problem, narrowly solved:** upgradeable Soroban contracts can swap
+their code in place — same contract ID, new Wasm — and nobody gets told.
+Watchtower detects that swap and attests it on-chain, ledger by ledger.
+
 Upgrade transparency for Soroban contracts: a registry contract records signed
 Wasm-hash attestations for watched contracts, and an off-chain watcher polls
 Stellar RPC for each watched contract's instance executable hash, alerts when
 it changes (an upgrade happened), and writes a fresh attestation on-chain.
 
 Built for **Stellar Hacks: Full Orbit**.
+
+## Judge quick check (2 minutes, no setup)
+
+1. **Proof it ran:** registry
+   [`CCVVVA…IHQ6O`](https://stellar.expert/explorer/testnet/contract/CCVVVACPEQDL3UCCHA3GLHYRIBNHZTJ3FGVX2I3W5Y42DFD7OS3IHQ6O)
+   and demo
+   [`CCZGQO…AQKHC`](https://stellar.expert/explorer/testnet/contract/CCZGQOVR64RAOUQRVJV4C2R74RX3NDNDCYYL3UA3UEDWQUTJBO7AQKHC)
+   on Stellar testnet — a demo contract was upgraded v1→v2 in place, the
+   watcher caught the executable-hash change and attested both hashes.
+   **10/10 transactions successful**, ledgers 6395363–6395372, every tx hash
+   in [`deployment.json`](deployment.json).
+2. **See it:** the static proof UI in [`docs/`](docs/index.html) (GitHub
+   Pages-ready) renders the registry, the upgrade alert, and all
+   transactions; a 32-second silent captioned video is in
+   `demo-video/soroban-upgrade-watchtower-demo.mp4`.
+3. **Run the tests:** registry 5/5, demo 1/1, watcher 6/6 — commands under
+   [Reproduce](#reproduce) below.
 
 > **An upgrade should never happen silently.** Upgradeable Soroban contracts
 > can swap their executable Wasm in place — same contract ID, new code. Users

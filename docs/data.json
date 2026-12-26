@@ -1,0 +1,91 @@
+{
+  "network": "testnet",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "admin": "GDRQ2L5MTOHJXFKTTCTUIMMN3KGJHKNIF5UWOSH7CHLL5JSNC7EAB64T",
+  "watcher": "GD2U4HFUKHHCIYF6BB4S25SDDAAPTORCWAAK3POWBGUJZA6YJ7AD5KHO",
+  "registry_contract": "CCVVVACPEQDL3UCCHA3GLHYRIBNHZTJ3FGVX2I3W5Y42DFD7OS3IHQ6O",
+  "demo_contract": "CCZGQOVR64RAOUQRVJV4C2R74RX3NDNDCYYL3UA3UEDWQUTJBO7AQKHC",
+  "registry_wasm_hash": "5cb75820d78bd0a314d6f9d88a06bdf56b590080ac79315972cf126c0ca2386b",
+  "demo_v1_wasm_hash": "1079e40e24d08d04b70d3cf0a4e880aac6cb2854a8eb19c26cda110e0315d88d",
+  "demo_v2_wasm_hash": "5afbf8a7852672e8f4ab629b054627422821006f76346bcce42122cf79d4d8c3",
+  "baseline": {
+    "wasm_hash": "1079e40e24d08d04b70d3cf0a4e880aac6cb2854a8eb19c26cda110e0315d88d",
+    "observed_ledger": 6395369
+  },
+  "upgrade_alert": {
+    "type": "wasm_upgrade",
+    "id": "CCZGQOVR64RAOUQRVJV4C2R74RX3NDNDCYYL3UA3UEDWQUTJBO7AQKHC",
+    "label": "demo",
+    "previous_wasm_hash": "1079e40e24d08d04b70d3cf0a4e880aac6cb2854a8eb19c26cda110e0315d88d",
+    "wasm_hash": "5afbf8a7852672e8f4ab629b054627422821006f76346bcce42122cf79d4d8c3",
+    "observed_ledger": 6395371
+  },
+  "demo_version_after_upgrade": 2,
+  "attestation_xdr": "AAAAEQAAAAEAAAAEAAAADwAAAA9vYnNlcnZlZF9sZWRnZXIAAAAAAwBhlesAAAAPAAAAE3N1Ym1pdHRlZF9hdF9sZWRnZXIAAAAAAwBhlewAAAAPAAAACXdhc21faGFzaAAAAAAAAA0AAAAgWvv4p4Umcuj0q2KbBUYnQighAG92NGvM5CEiz3nU2MMAAAAPAAAAB3dhdGNoZXIAAAAAEgAAAAAAAAAA9U4ctFHOJGC+CHktdkMYAPm6IrAArb3WCaicg9hPwD4=",
+  "transactions": [
+    {
+      "step": "upload registry wasm",
+      "tx": "4b8cae9ddabd4039b66af79c1b8cbc561a67f45d82716a2d40e8a4c7939dbf28",
+      "ledger": 6395363,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4b8cae9ddabd4039b66af79c1b8cbc561a67f45d82716a2d40e8a4c7939dbf28"
+    },
+    {
+      "step": "upload demo v1 wasm",
+      "tx": "1fa38980349171cf682328f113a165429bdc4619db6ec2948923a45f641304b2",
+      "ledger": 6395364,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/1fa38980349171cf682328f113a165429bdc4619db6ec2948923a45f641304b2"
+    },
+    {
+      "step": "upload demo v2 wasm",
+      "tx": "c5fc5fd99be454a728e838c6594a792a16d66b12c4ecd418148efc74726a305d",
+      "ledger": 6395365,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c5fc5fd99be454a728e838c6594a792a16d66b12c4ecd418148efc74726a305d"
+    },
+    {
+      "step": "create registry",
+      "tx": "a258c808f723952cfa1dc414afde5dc0e1a28d94a663d02f304f95d4f02a789c",
+      "ledger": 6395366,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a258c808f723952cfa1dc414afde5dc0e1a28d94a663d02f304f95d4f02a789c"
+    },
+    {
+      "step": "create demo",
+      "tx": "1a91d4ee3de4bc3f7e2174b30404e1e52df135ecf0c89e3916a0361fdee12523",
+      "ledger": 6395367,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/1a91d4ee3de4bc3f7e2174b30404e1e52df135ecf0c89e3916a0361fdee12523"
+    },
+    {
+      "step": "initialize registry",
+      "tx": "1d4dfd4fd1d1322126334b4587f09d5d57141ab70a6b937004b334405416a25c",
+      "ledger": 6395368,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/1d4dfd4fd1d1322126334b4587f09d5d57141ab70a6b937004b334405416a25c"
+    },
+    {
+      "step": "register demo target",
+      "tx": "48ee4e9b0f62183f4d387b60f97260e84d2be39e1662e25d9621a034660358c6",
+      "ledger": 6395369,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/48ee4e9b0f62183f4d387b60f97260e84d2be39e1662e25d9621a034660358c6"
+    },
+    {
+      "step": "attest baseline (watcher)",
+      "tx": "bbed6e520f4081fc52c7aa32d663f5aaf879722f0096c0e5a000a6e59c962a77",
+      "ledger": 6395370,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/bbed6e520f4081fc52c7aa32d663f5aaf879722f0096c0e5a000a6e59c962a77"
+    },
+    {
+      "step": "upgrade demo to v2 (admin)",
+      "tx": "fb26925d1f39c9e2e61f1531a437be4ce37713cbe4a254b7e7e13ce6333f30be",
+      "ledger": 6395371,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fb26925d1f39c9e2e61f1531a437be4ce37713cbe4a254b7e7e13ce6333f30be"
+    },
+    {
+      "step": "attest upgrade (watcher)",
+      "tx": "4b213d19a4aea84c98d5b45fa391edeae5b5e32a37ab37e75e7f22161c23f89c",
+      "ledger": 6395372,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4b213d19a4aea84c98d5b45fa391edeae5b5e32a37ab37e75e7f22161c23f89c"
+    }
+  ],
+  "explorer": {
+    "registry": "https://stellar.expert/explorer/testnet/contract/CCVVVACPEQDL3UCCHA3GLHYRIBNHZTJ3FGVX2I3W5Y42DFD7OS3IHQ6O",
+    "demo": "https://stellar.expert/explorer/testnet/contract/CCZGQOVR64RAOUQRVJV4C2R74RX3NDNDCYYL3UA3UEDWQUTJBO7AQKHC"
+  }
+}

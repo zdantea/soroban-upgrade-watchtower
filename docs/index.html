@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soroban Upgrade Watchtower</title>
+<style>
+  :root{--bg:#0b1020;--card:#141b33;--ink:#e8ecf8;--mut:#93a0c4;--acc:#ffb454;--ok:#4ade80;--bad:#f87171;--line:#26305a}
+  *{box-sizing:border-box} body{margin:0;font:16px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:2.2rem 1.2rem 1rem;max-width:960px;margin:auto}
+  h1{margin:.2rem 0;font-size:2rem} .sub{color:var(--mut);max-width:46rem}
+  .badge{display:inline-block;padding:.15rem .6rem;border:1px solid var(--line);border-radius:99px;color:var(--acc);font-size:.82rem}
+  main{max-width:960px;margin:auto;padding:0 1.2rem 3rem;display:grid;gap:1rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+  .card h2{margin:.1rem 0 .7rem;font-size:1.05rem;letter-spacing:.02em}
+  .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:baseline;padding:.32rem 0;border-top:1px dashed var(--line)}
+  .row:first-of-type{border-top:0}.k{color:var(--mut);min-width:11rem;font-size:.9rem}
+  code{font:13px ui-monospace,monospace;word-break:break-all} a{color:var(--acc)}
+  .alert{border-color:var(--bad)} .alert h2{color:var(--bad)}
+  .ok{color:var(--ok)} .arrow{color:var(--acc);font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:.92rem} td,th{padding:.4rem .3rem;border-top:1px dashed var(--line);text-align:left}
+  footer{max-width:960px;margin:auto;padding:0 1.2rem 2.5rem;color:var(--mut);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">Stellar Hacks: Full Orbit · Testnet</span>
+  <h1>🔭 Soroban Upgrade Watchtower</h1>
+  <p class="sub">Upgrade transparency for Soroban contracts. A watcher polls Stellar RPC for each
+  watched contract's instance Wasm hash, alerts the moment it changes, and writes a signed
+  attestation into an on-chain registry — so an upgrade can never happen silently.</p>
+</header>
+<main id="app"><div class="card">Loading deployment data…</div></main>
+<footer>
+  Honest scope: Soroban contracts cannot read another contract's Wasm hash on-chain, so the
+  registry records the watcher's signed claim — attestation trust equals watcher-key trust.
+  A Wasm hash identifies the executable; it is not a source-code or audit guarantee.
+</footer>
+<script>
+const short = h => h ? h.slice(0,10)+'…'+h.slice(-8) : '—';
+const row = (k,v) => `<div class="row"><span class="k">${k}</span><span>${v}</span></div>`;
+const code = v => `<code title="${v||''}">${v||'—'}</code>`;
+fetch('data.json').then(r=>r.json()).then(d=>{
+  const a = d.upgrade_alert;
+  document.getElementById('app').innerHTML = `
+  ${d.status==='pending' ? `<div class="card alert"><h2>⏳ Testnet deployment pending</h2>
+    <p>Contracts are built and tested locally. Run <code>scripts/deploy_testnet.py</code>
+    to deploy to testnet and populate this page with live contract IDs and transactions.</p></div>`:''}
+  <section class="card"><h2>Registry</h2>
+    ${row('Network', d.network)}
+    ${row('Registry contract', d.registry_contract ? `<a href="${d.explorer.registry}">${code(d.registry_contract)}</a>` : '—')}
+    ${row('Registry Wasm hash', code(d.registry_wasm_hash))}
+    ${row('Admin', code(d.admin))}${row('Watcher', code(d.watcher))}
+  </section>
+  <section class="card"><h2>Watched demo contract</h2>
+    ${row('Demo contract', d.demo_contract ? `<a href="${d.explorer.demo}">${code(d.demo_contract)}</a>` : '—')}
+    ${row('Label', 'demo')}
+    ${row('Baseline Wasm (v1)', code(d.demo_v1_wasm_hash))}
+    ${row('Upgraded Wasm (v2)', code(d.demo_v2_wasm_hash))}
+    ${row('version() after upgrade', d.demo_version_after_upgrade ?? '—')}
+  </section>
+  ${a ? `<section class="card alert"><h2>🚨 Upgrade detected &amp; attested</h2>
+    ${row('Event', `<b>${a.type}</b> at ledger ${a.observed_ledger}`)}
+    ${row('Previous hash', code(a.previous_wasm_hash))}
+    <div class="row"><span class="k"></span><span class="arrow">↓ watcher alert → on-chain attestation</span></div>
+    ${row('New hash', code(a.wasm_hash))}
+  </section>`:''}
+  ${d.transactions?.length ? `<section class="card"><h2>Transactions (testnet)</h2>
+    <table><tr><th>Step</th><th>Ledger</th><th>Tx</th></tr>
+    ${d.transactions.map(t=>`<tr><td>${t.step}</td><td>${t.ledger}</td>
+      <td><a href="${t.explorer}"><code>${short(t.tx)}</code></a></td></tr>`).join('')}
+    </table></section>`:''}`;
+}).catch(e=>{document.getElementById('app').innerHTML=
+  `<div class="card alert"><h2>Could not load data.json</h2><p>${e}</p></div>`});
+</script>
+</body>
+</html>
